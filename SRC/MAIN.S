@@ -3,9 +3,9 @@
 	include		"src/system/vectors.s"
 	include		"src/system/error.s"
 	include		"src/system/interrupt.s"
-	include		"sound/src/tb.lib"
-	include		"sound/src/eq.lib"
-	include		"sound/src/mcr.lib"
+	include		"sound/src/hegtb.lib"
+	include		"sound/src/hegeq.lib"
+	include		"sound/src/hegmcr.lib"
 	
 	include		"src/init.s"
 	

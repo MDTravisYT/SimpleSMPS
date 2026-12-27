@@ -1,29 +1,57 @@
 sound_top:
-	include		"sound/data/tb.asm"
-	include		"sound/data/sng81.s"
-	include		"sound/data/sng82.s"
-	include		"sound/data/sng83.s"
-	include		"sound/data/sng84.s"
-	include		"sound/data/sng85.s"
-	include		"sound/data/sng86.s"
-	include		"sound/data/sng87.s"
-	include		"sound/data/sng88.s"
-	include		"sound/data/sng89.s"
-	include		"sound/data/sng8a.s"
-	include		"sound/data/sng8b.s"
-	include		"sound/data/sng8c.s"
-	include		"sound/data/sng8d.s"
-	include		"sound/data/sng8e.s"
-	include		"sound/data/sng8f.s"
-	include		"sound/data/setb.asm"
+	include		"sound/data/hegtb.asm"
+	include		"sound/data/hegsng81.asm"
+	even
+	include		"sound/data/hegsng82.asm"
+	even
+	include		"sound/data/hegsng83.asm"
+	even
+	include		"sound/data/hegsng84.asm"
+	even
+	include		"sound/data/hegsng85.asm"
+	even
+	include		"sound/data/hegsng86.asm"
+	even
+	include		"sound/data/hegsng87.asm"
+	even
+	include		"sound/data/hegsng88.asm"
+	even
+	include		"sound/data/hegsng89.asm"
+	even
+	include		"sound/data/hegsng8a.asm"
+	even
+	include		"sound/data/hegsng8b.asm"
+	even
+	include		"sound/data/hegsng8c.asm"
+	even
+	include		"sound/data/hegsng8d.asm"
+	even
+	include		"sound/data/hegsng8e.asm"
+	even
+	include		"sound/data/hegsng8f.asm"
+	even
+	include		"sound/data/hegsng90.asm"
+	even
+	include		"sound/data/hegsng91.asm"
+	even
+	include		"sound/data/hegsng92.asm"
+	even
+	include		"sound/data/hegsng93.asm"
+	even
 
-	include		"sound/data/se1.s"
-	include		"sound/data/se2.s"
-	include		"sound/data/se3.s"
-	include		"sound/data/bse.s"
+	include		"sound/data/hegsetb.asm"
+	even
+	include		"sound/data/hegse1.asm"
+	even
+	include		"sound/data/hegse2.asm"
+	even
+	include		"sound/data/hegse3.asm"
+	even
+	include		"sound/data/hegbse.asm"
+	even
 
 	even
-	include		"sound/src/cnt.asm"
-	include		"sound/src/cmd.asm"
-	include		"sound/src/psg.asm"
-	include		"sound/src/pcm.asm"
+	include		"sound/src/hegcnt.asm"
+	include		"sound/src/hegcmd.asm"
+	include		"sound/src/hegpsg.asm"
+	include		"sound/src/hegpcm.asm"

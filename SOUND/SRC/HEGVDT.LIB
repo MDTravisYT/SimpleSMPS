@@ -1,0 +1,3 @@
+pcm_vdt_end	equ	0080000h
+pcm_vdt_top	equ	0079688h
+vdt_size	equ	0006978h

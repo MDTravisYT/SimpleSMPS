@@ -1,0 +1,346 @@
+;*********************************************************
+;*		HEGSNG89.S     ( Song Data )		*
+;*  			ORG. MDSNG114.S			*
+;*		'HEDGE'					*
+;*		 for Mega Drive (68k)			*
+;*			Ver  1.1 / 1990.7.3		*
+;*				       By Y.MAKINO	*
+;*********************************************************
+
+;	section	soundtop
+;
+;	xdef	S89
+;
+;	nolist
+;	include	SOUND\HEGeq.LIB
+;	include	SOUND\HEGmcr.LIB
+;	include	SOUND\HEGtb.LIB
+;	list
+
+;<<<<<<<<< USE CHANNEL >>>>>>>>>>
+FM89	EQU	7		; fm use channel for S89
+PSG89	EQU	3		; psg use channel for S89
+;========== TEMPO =============
+TP89	EQU	2		; tempo for S89
+DL89	EQU	8		; dlay counter for S89
+;<<<<<<<< S89 FM BIAS >>>>>>>>
+FB89	EQU	0E8H
+;-----------------------------
+FB89M	EQU	0DCH		; MELO
+FB89B	EQU	0DCH		; BASS
+FB89K1	EQU	FB89		; ORC.1
+FB89K2	EQU	FB89		; ORC.2
+FB89K3	EQU	FB89		; ORC.3
+FB89K4	EQU	FB89		; SUBMELO
+PB89M	EQU	0DCH		; psg 1-TOYPIANO
+PB89B	EQU	0FDH		; psg 2-TRIANGLE
+PB89K	EQU	0DCH		; NOT USE
+;<<<<<<<< S89 VOLM >>>>>>>>>
+FA89M	EQU	015H+3		; MELO
+FA89B	EQU	009H+3		; BASS
+FA89K1	EQU	015H+3		; ORC.1
+FA89K2	EQU	015H+3		; ORC.2
+FA89K3	EQU	015H+3		; ORC.3
+FA89K4	EQU	011H+3		; SUBMELO
+PA89M	EQU	2+1		; psg 1-TOYPIANO
+PA89B	EQU	0+1		; psg 2-TRIANGLE
+PA89K	EQU	4		; NOT USE
+;<<<<<<<<< S89 VIBR >>>>>>>>
+PV89M	EQU	0		; melo
+PV89B	EQU	0		; bass
+PV89K	EQU	0		; back
+;<<<<<<<<< S89 ENVE >>>>>>>>
+PE89M	EQU	4		; melo
+PE89B	EQU	8		; bass
+PE89K	EQU	4		; back
+
+;********************************
+;*     HEADDER                  *
+;********************************
+
+S89:
+	TDW	TIMB89,S89			; VOICE TOP ADDR.
+	DC.B	FM89,PSG89,TP89,DL89		; FM CHIAN,PSG,CHIAN
+						;  BASE TEMPO,delay counter
+	TDW	TAB89D,S89			; PCM DRUMS table pointer
+	DC.B	0,0				; bias,volm
+
+	TDW	TAB890,S89			; FM 1ch table pointer
+	DC.B	FB89M,FA89M	 		; bias,volm
+
+	TDW	TAB891,S89			; FM 2ch table pointer
+	DC.B	FB89B,FA89B			; bias,volm
+
+	TDW	TAB892,S89			; FM 3ch table pointer
+	DC.B	FB89K1,FA89K1			; bias,volm
+
+	TDW	TAB893,S89			; FM 4ch table pointer
+	DC.B	FB89K2,FA89K2			; bias,volm
+
+	TDW	TAB894,S89			; FM 5ch table pointer
+	DC.B	FB89K3,FA89K3			; bias,volm
+
+	TDW	TAB895,S89			; FM 6ch table pointer
+	DC.B	FB89K4,FA89K4			; bias,volm
+
+	TDW	TAB890P,S89			; PSG 1ch table pointer
+	DC.B	PB89M,PA89M,PV89M,PE89M 	; bias,volm
+
+	TDW	TAB891P,S89			; PSG 2ch table pointe
+	DC.B	PB89B,PA89B,PV89B,PE89B 	; bias,volm
+
+	TDW	TAB892P,S89			; PSG 3ch table pointe
+	DC.B	PB89K,PA89K,PV89K,PE89K 	; bias,volm
+
+
+;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<  MELO  >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+TAB890	EQU	*
+	DC.B	FEV,0
+T890A	EQU	*
+	DC.B	EN5,L2,FN5,L4,GN5,L2,EN5,L4,L2,CN5,L4,EN5,L2,CN5,L4
+	DC.B	EN5,L2,FN5,L4,GN5,L2,EN5,L4,CN5,L2,DN5,L4,CN5,LF2
+	DC.B	CMREPT,0,2
+	JDW	T890A
+	DC.B	TIE,L16
+T890B	EQU	*
+	DC.B	NL,LF8,DN5,L4,EN5,FN5,EN5,FN5,GN5,L2,EN5,L4,CN5,LF2
+	DC.B	NL,L4,DN5,EN5,FN5,EN5,FN5,GN5,L2,AN5,L4,GN5,L2+LF8,NL,L16
+	DC.B	CMJUMP
+	JDW	T890A
+
+;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<  BASS  >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+TAB891	EQU	*
+	DC.B	FEV,2
+	DC.B	SET_TFLG,1
+T891A	EQU	*
+	DC.B	FN5,L4,NL,L2,EN5,L4,NL,L2,DN5,L4,NL,L2,CN5,L4,DN5,EN5
+	DC.B	FN5,L4,NL,L2,EN5,L4,NL,L2,DN5,LF4,EN5,L8,DN5,L4,CN5,LF2
+	DC.B	CMREPT,0,2
+	JDW	T891A
+T891B	EQU	*
+	DC.B	BF4,L4,NL,L2,BF4,L4,NL,L2,CN5,L4,NL,L2,CN5,L4,NL,L2
+	DC.B	BF4,L4,NL,L2,BF4,L4,NL,L2,DN5,L4,NL,L2,GN5,LF2,SET_TFLG,1
+	DC.B	CMJUMP
+	JDW	T891A
+
+;<<<<<<<<<<<<<<<<<<<<<<<<<<<<  ORC. 1  >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+TAB892	EQU	*
+	DC.B	FEV,3
+	DC.B	FVR,1AH,1,4,6
+	DC.B	LRPAN,LRSET
+T892A	EQU	*
+	DC.B	CMCALL
+	JDW	SUB892A
+	DC.B	NL,CN7,L16,NL,LF8,CN7,L4
+	DC.B	BN6,CN7,DN7
+	DC.B	CMCALL
+	JDW	SUB892A
+	DC.B	CN7,L4+L8,DN7,L8,CN7,L4
+	DC.B	BN6,LF2
+	DC.B	CMREPT,0,2
+	JDW	T892A
+
+T892B	EQU	*
+	DC.B	CMCALL
+	JDW	SUB892B
+	DC.B	NL,BN6,L16,NL,LF8,BN6,L4
+	DC.B	NL,BN6,L16,NL,LF8,BN6,L4
+	DC.B	CMCALL
+	JDW	SUB892B
+	DC.B	NL,CN7,L16,NL,LF8,CN7,L4
+	DC.B	LF2
+	DC.B	CMJUMP
+	JDW	T892A
+
+SUB892A	EQU	*
+	DC.B	NL,L4,EN7,L16,NL,LF8,EN7,L4
+	DC.B	NL,DN7,L16,NL,LF8,DN7,L4
+	DC.B	CMRET
+SUB892B	EQU	*
+	DC.B	NL,L4,AN6,L16,NL,LF8,AN6,L4
+	DC.B	NL,AN6,L16,NL,LF8,AN6,L4
+	DC.B	CMRET
+;<<<<<<<<<<<<<<<<<<<<<<<<<<<<  ORC. 2  >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+TAB893	EQU	*
+	DC.B	FEV,3
+	DC.B	FVR,1AH,1,4,6
+	DC.B	LRPAN,RSET
+T893A	EQU	*
+	DC.B	CMCALL
+	JDW	SUB893A
+	DC.B	NL,AN6,L16,NL,LF8,AN6,L4
+	DC.B	GN6,AN6,BN6
+	DC.B	CMCALL
+	JDW	SUB893A
+	DC.B	AN6,L4+L8,BN6,L8,AN6,L4
+	DC.B	GN6,LF2
+	DC.B	CMREPT,0,2
+	JDW	T893A
+
+T893B	EQU	*
+	DC.B	CMCALL
+	JDW	SUB893B
+	DC.B	NL,GN6,L16,NL,LF8,GN6,L4
+	DC.B	NL,GN6,L16,NL,LF8,GN6,L4
+	DC.B	CMCALL
+	JDW	SUB893B
+	DC.B	NL,AN6,L16,NL,LF8,AN6,L4
+	DC.B	LF2
+	DC.B	CMJUMP
+	JDW	T893A
+
+SUB893A	EQU	*
+	DC.B	NL,L4,CN7,L16,NL,LF8,CN7,L4
+	DC.B	NL,BN6,L16,NL,LF8,BN6,L4
+	DC.B	CMRET
+SUB893B	EQU	*
+	DC.B	NL,L4,FN6,L16,NL,LF8,FN6,L4
+	DC.B	NL,FN6,L16,NL,LF8,FN6,L4
+	DC.B	CMRET
+;<<<<<<<<<<<<<<<<<<<<<<<<<<<<  ORC. 3  >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+TAB894	EQU	*
+	DC.B	FEV,3
+	DC.B	FVR,1AH,1,4,6
+	DC.B	LRPAN,LSET
+T894A	EQU	*
+	DC.B	CMCALL
+	JDW	SUB894A
+	DC.B	NL,FN6,L16,NL,LF8,FN6,L4
+	DC.B	EN6,FN6,GN6
+	DC.B	CMCALL
+	JDW	SUB894A
+	DC.B	FN6,L4+L8,GN6,L8,FN6,L4
+	DC.B	EN6,LF2
+	DC.B	CMREPT,0,2
+	JDW	T894A
+T894B	EQU	*
+	DC.B	CMCALL
+	JDW	SUB894B
+	DC.B	NL,EN6,L16,NL,LF8,EN6,L4
+	DC.B	NL,EN6,L16,NL,LF8,EN6,L4
+	DC.B	CMCALL
+	JDW	SUB894B
+	DC.B	NL,FN6,L16,NL,LF8,FN6,L4
+	DC.B	LF2
+	DC.B	CMJUMP
+	JDW	T894A
+
+SUB894A	EQU	*
+	DC.B	NL,L4,AN6,L16,NL,LF8,AN6,L4
+	DC.B	NL,GN6,L16,NL,LF8,GN6,L4
+	DC.B	CMRET
+SUB894B	EQU	*
+	DC.B	NL,L4,DN6,L16,NL,LF8,DN6,L4
+	DC.B	NL,DN6,L16,NL,LF8,DN6,L4
+	DC.B	CMRET
+;<<<<<<<<<<<<<<<<<<<<<<<<<<<  PSG 1 (TOYPIANO)  >>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+TAB890P	EQU	*
+	DC.B	CMGATE,6
+T890PA	EQU	*
+	DC.B	CMCALL
+	JDW	SUB890PA
+	DC.B	CN6,L8,L8,AN5,L16,NL,LF8,FN5,L16,NL,LF8
+	DC.B	BN5,L16,NL,LF8+L2
+	DC.B	CMCALL
+	JDW	SUB890PA
+	DC.B	CN6,L16,NL,LF8+L4,DN6,L16,NL,LF8
+	DC.B	CN6,L16,NL,LF8+L2
+	DC.B	CMREPT,0,2
+	JDW	T890PA
+
+T890PB	EQU	*
+	DC.B	CMCALL
+	JDW	SUB890PB
+	DC.B	BN6,L8,L8,GN6,GN6,EN6,EN6
+	DC.B	BN6,BN6,GN6,GN6,EN6,L16,NL,LF8
+	DC.B	CMCALL
+	JDW	SUB890PB
+	DC.B	CN7,L8,L8,AN6,AN6,FN6,FN6
+	DC.B	GN6,LF8,NL,L16+L2
+	DC.B	CMJUMP
+	JDW	T890PA
+SUB890PA	EQU	*
+	DC.B	EN6,L8,L8,CN6,L16,NL,LF8,AN5,L16,NL,LF8
+	DC.B	DN6,L8,L8,BN5,L16,NL,LF8,GN5,L16,NL,LF8
+	DC.B	CMRET
+SUB890PB	EQU	*
+	DC.B	AN6,L8,L8,FN6,FN6,DN6,DN6
+	DC.B	AN6,AN6,FN6,FN6,DN6,L16,NL,LF8
+	DC.B	CMRET
+;<<<<<<<<<<<<<<<<<<<<<<<<<<  PSG 2 (TRIANGLE)  >>>>>>>>>>>>>>>>>>>>>>>>>>>>
+TAB891P	EQU	*
+	DC.B	NL,L4,CN5,CN5
+	DC.B	NL,CN5,CN5
+	DC.B	NL,CN5,CN5
+	DC.B	NL,CN5,L8,L8,L4
+
+	DC.B	NL,CN5,CN5
+	DC.B	NL,CN5,CN5
+	DC.B	NL,CN5,CN5
+	DC.B	CN5,LF2
+	DC.B	CMJUMP
+	JDW	TAB891P
+;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<  PSG 3  >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+TAB892P	EQU	*
+;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<  DRUMS  >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+TAB89D	EQU	*
+	DC.B	CMEND
+
+;<<<<<<<<<<<<<<<<<<<<<<<<<<<<<  STRINGS  >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+TAB895	EQU	*
+	DC.B	FEV,1
+T895A	EQU	*
+	DC.B	EN7,L2,FN7,L4,GN7,L2,EN7,L4,L2,CN7,L4,EN7,L2,CN7,L4
+	DC.B	EN7,L2,FN7,L4,GN7,L2,EN7,L4,CN7,L2,DN7,L4,CN7,LF2
+	DC.B	CMREPT,0,2
+	JDW	T895A
+T895B	EQU	*
+	DC.B	NL,L4,DN7,EN7,FN7,EN7,FN7,GN7,L2,EN7,L4,CN7,LF2
+	DC.B	NL,L4,DN7,EN7,FN7,EN7,FN7,GN7,L2,AN7,L4,GN7,L2+LF8,NL,L16
+	DC.B	CMJUMP
+	JDW	T895A
+
+
+
+;-------------------------------  VOICE  ----------------------------------
+
+TIMB89	EQU	*
+
+;----------------< @108 ( 日本ファルコム ) (Remake) >----------------
+;fev00	EQU	*
+	CNF	4,5
+	MD	4,7,4,7,4,3,4,3
+	RSAR	0,31,0,18,0,31,0,31
+	D1R	0,0,0,0
+	D2R	0,1,0,1
+	RRL	0,0,6,3,0,0,6,3
+	TL	22,0,23,0
+;----------------< @090 ( 日本ファルコム ) (Remake) >----------------
+;fev01	EQU	*
+	CNF	4,5
+	MD	2,7,8,7,4,3,4,3
+	RSAR	0,31,0,18,0,31,0,18
+	D1R	0,10,0,10
+	D2R	0,0,0,0
+	RRL	0,0,6,1,0,0,6,1
+	TL	22,0,23,0
+;----------------< 123 Wood Bass >----------------
+;fev02	EQU	*
+	CNF	0,6
+	MD	0,3,0,3,0,3,0,3
+	RSAR	2,30,3,24,3,28,3,28
+	D1R	14,10,4,5
+	D2R	8,8,8,8
+	RRL	0,11,0,11,0,11,5,11
+	TL	20,60,20,0
+;----------------< 59 Strings Ensemble 6 (Remake) >----------------
+;fev03	EQU	*
+	CNF	5,7
+	MD	1,0,2,0,0,0,1,0
+	RSAR	0,31,0,16,0,16,0,16
+	D1R	7,31,31,31
+	D2R	0,0,0,0
+	RRL	0,1,7,0,7,0,7,0
+	TL	23,0,0,0
+
+
